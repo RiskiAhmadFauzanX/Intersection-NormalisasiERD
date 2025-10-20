@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post 2 - Apa itu Normalisasi pada ERD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <img src="profile.jpg" alt="Foto Profil" class="profile-pic" />
+        <p>R</p>
+      </div>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Beranda</a>
+        <a href="profile.html">Profil</a>
+        <a href="https://ubpkarawang.ac.id/" class="a-navbar" target="_blank">UBP Karawang</a>
+      </nav>
+
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <section class="post-section">
+      <div class="post-card-custom">
+        <h2 class="post-title-custom">Apa itu Normalisasi pada ERD?</h2>
+        
+        <p><b>Normalisasi</b> adalah proses pengorganisasian data dalam basis data agar struktur tabel menjadi efisien dan bebas dari duplikasi data (redundansi). Tujuan utama normalisasi adalah menjaga konsistensi data serta mempermudah pemeliharaan basis data.</p>
+
+        <h3>Tujuan Normalisasi</h3>
+        <p>Normalisasi dilakukan untuk:</p>
+        <ul>
+          <li>Menghilangkan data yang berulang (redundansi).</li>
+          <li>Memastikan setiap data disimpan hanya di satu tempat yang tepat.</li>
+          <li>Meningkatkan efisiensi penyimpanan.</li>
+          <li>Memudahkan proses pengelolaan dan pembaruan data.</li>
+        </ul>
+
+        <h3>Tahapan Normalisasi</h3>
+        <p>Proses normalisasi biasanya dilakukan melalui beberapa <b>bentuk normal (Normal Form)</b>, yaitu:</p>
+
+        <h4>1. First Normal Form (1NF)</h4>
+        <p>Setiap atribut hanya menyimpan satu nilai (atomic). Contoh: jika satu kolom menyimpan lebih dari satu nilai, pisahkan menjadi baris atau kolom terpisah.</p>
+
+        <h4>2. Second Normal Form (2NF)</h4>
+        <p>Sudah memenuhi 1NF, dan semua atribut non-key harus bergantung sepenuhnya pada <b>primary key</b>, bukan hanya sebagian.</p>
+
+        <h4>3. Third Normal Form (3NF)</h4>
+        <p>Sudah memenuhi 2NF, dan tidak ada atribut non-key yang bergantung pada atribut non-key lainnya. Tujuannya untuk menghilangkan ketergantungan transitif.</p>
+
+        <h3>Contoh Sederhana</h3>
+        <p>Misalkan tabel <b>Mahasiswa</b> berisi:</p>
+
+        <table border="1" cellpadding="5" cellspacing="0">
+          <tr><th>NIM</th><th>Nama</th><th>Kode_MK</th><th>Nama_MK</th></tr>
+          <tr><td>001</td><td>Dita</td><td>MK01</td><td>Basis Data</td></tr>
+          <tr><td>001</td><td>Dita</td><td>MK02</td><td>Algoritma</td></tr>
+        </table>
+
+        <p>Tabel di atas belum ternormalisasi karena data <b>Nama</b> mahasiswa berulang. Setelah dinormalisasi:</p>
+        <ul>
+          <li><b>Mahasiswa (NIM, Nama)</b></li>
+          <li><b>MataKuliah (Kode_MK, Nama_MK)</b></li>
+          <li><b>Mengambil (NIM, Kode_MK)</b></li>
+        </ul>
+
+        <p>Dengan demikian, data menjadi efisien dan relasinya bisa digambarkan melalui <b>ERD</b> dengan lebih jelas.</p>
+
+        <h3>Kesimpulan</h3>
+        <p>Normalisasi membantu memastikan bahwa struktur basis data yang digambarkan dalam <b>ERD (Entity Relationship Diagram)</b> menjadi lebih teratur, efisien, dan mudah dikelola. Proses ini penting untuk menghindari inkonsistensi data serta menjaga integritas hubungan antar entitas.</p>
+      </div>
+    </section>
+
+    <div class="post-navigation left">
+      <a href="post1.html" class="nav-arrow prev">⬅</a>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; Blog Pribadi - Tugas Basis Data</p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("show");
+      }
+    </script>
+  </div>
+</body>
+</html>
